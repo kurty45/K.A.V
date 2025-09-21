@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form</title>
+    <style>
+        body {
+            height: 100px;
+        }
+        p {
+            text-align: center;
+        }
+        td {
+            font-weight: bold;
+        }
+        .button {
+            background-color: #4CAF50;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 4px 2px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div style="text-align: center;">
+            <img src="k.jpg" height=150 width=150 alt="School Logo">
+            <h2 style="color:red">Student Registration Form</h2>
+        </div>
+        <form onsubmit="return validateForm()">
+            <table align="center">
+                <tr>
+                    <td></td>
+                    <td>
+                        <input type="radio" id="mr1" name="title" value="Mr.">Mr.
+                        <input type="radio" id="ms2" name="title" value="Ms.">Ms.
+                        <input type="radio" id="mrs3" name="title" value="Mrs.">Mrs.
+                    </td>
+                </tr>
+                <tr>
+                    <td>Last Name</td>
+                    <td><input type="text" name="ln" placeholder="Last Name" id="lastName" required></td>
+                </tr>
+                <tr>
+                    <td>First Name</td>
+                    <td><input type="text" name="fn" placeholder="First Name" id="firstName" required></td>
+                </tr>
+                <tr>
+                    <td>Middle Name</td>
+                    <td><input type="text" name="mn" placeholder="Middle Name" id="middleName"></td>
+                </tr>
+                <tr>
+                    <td>Student No.</td>
+                    <td><input type="tel" name="student" placeholder="type your student No." id="student" required></td>
+                </tr>
+                <tr>
+                    <td>
+                        <label for="province">Province:</label>
+                    </td>
+                    <td>
+                        <select id="provinceSelect" name="provinceSelect" onchange="updateCities()">
+                            <option value="">Select Province</option>
+                            <option value="Batangas">Batangas</option>
+                            <option value="Bulacan">Bulacan</option>
+                            <option value="Cavite">Cavite</option>
+                            <option value="Camarines Sur">Camarines Sur</option>
+                            <option value="Quezon">Quezon</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>City/Municipality</td>
+                    <td>
+                        <select id="city" name="city" onchange="updateBarangays()">
+                            <option value="">Select City/Municipality</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Barangay</td>
+                    <td>
+                        <select id="barangay" name="barangay">
+                            <option value="">Select Barangay</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Zip Code</td>
+                    <td><input type="tel" name="zip" placeholder="type your zip code" id="zipCode"></td>
+                </tr>
+                <tr>
+                    <td>Upload Photo</td>
+                    <td><input type="file" id="fileInput" name="fileInput" accept="image/*"></td>
+                </tr>
+                <tr>
+                    <td>E-Mail</td>
+                    <td><input type="email" name="email" placeholder="type your email" id="email"></td>
+                </tr>
+                <tr>
+                    <td>Mobile</td>
+                    <td><input type="tel" name="mob" placeholder="+63" id="mobile"></td>
+                </tr>
+                <tr>
+                    <td>Educational Attainment</td>
+                    <td>
+                        <input type="radio" id="bsit" name="education" value="BSIT" onchange="updateMajorOptions()">
+                        <label for="bsit">BSIT</label><br>
+                        <input type="radio" id="bsed" name="education" value="BSED" onchange="updateMajorOptions()">
+                        <label for="bsed">BSED</label><br>
+                        <input type="radio" id="beed" name="education" value="BEED" onchange="updateMajorOptions()">
+                        <label for="beed">BEED</label><br>
+                        <input type="radio" id="bsba" name="education" value="BSBA" onchange="updateMajorOptions()">
+                        <label for="bsba">BSBA</label><br>
+                        <input type="radio" id="bapa" name="education" value="BAPA" onchange="updateMajorOptions()">
+                        <label for="bapa">BAPA</label><br>
+                        <input type="radio" id="bsfi" name="education" value="BSFI" onchange="updateMajorOptions()">
+                        <label for="bsfi">BSFI</label>
+                    </td>
+                </tr>
+                <tr id="majorRow">
+                    <td><label for="major">Major</label></td>
+                    <td>
+                        <select id="major" name="major">
+                            <option value="">Select Major</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Additional Information</td>
+                    <td><textarea name="add" rows="3" cols="20" placeholder=" " wrap id="additionalInfo"></textarea></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td><input type="submit" value="Submit">
+                        &nbsp;<input type="reset" value="Reset"></td>
+                </tr>
+            </table>
+        </form>
+        <p><i>For More Information send us an email to</i></p>
+        <p><a href="">kurtangevelila@gmail.com</a></p>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

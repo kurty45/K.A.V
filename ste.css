@@ -1,0 +1,187 @@
+/* Aesthetic Color Palette */
+:root {
+    --bg-primary: #ffeaa7; /* Light Yellow */
+    --bg-secondary: #fff2e2; /* Light Peach */
+    --accent-primary: #ff7675; /* Coral */
+    --accent-secondary: #fd79a8; /* Pink */
+    --text-dark: #2d3436; /* Dark Gray */
+    --border-light: #dfe6e9; /* Light Gray */
+    --highlight-bg: #f8efd4; /* Light Beige */
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    /* Sunset Gradient */
+    background: linear-gradient(to bottom, #ffbe76, #f06292, #6a1b9a);
+    color: var(--text-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#sidebar {
+    width: 250px;
+    background-color: rgba(52, 73, 94, 0.8); /* Dark Blue with Transparency */
+    color: white;
+    height: 100vh;
+    overflow-y: auto;
+    padding-top: 20px;
+    position: fixed;
+    left: -250px;
+    transition: left 0.3s ease;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+}
+
+#sidebar h2 {
+    padding: 10px 20px;
+    margin-bottom: 20px;
+    color: #fff;
+    border-bottom: 1px solid #555;
+}
+
+#sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-grow: 1;
+}
+
+#sidebar ul li {
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#sidebar ul li:hover {
+    background-color: #555;
+}
+
+#sidebar ul li.active {
+    background-color: var(--accent-primary);
+}
+
+.deleteButton {
+    background-color: #e74c3c; /* Red */
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.2s ease;
+}
+
+.deleteButton:hover {
+    background-color: #c0392b; /* Darker Red */
+}
+
+#addStudentButton {
+    background-color: #2ecc71; /* Green */
+    color: white;
+    border: none;
+    padding: 15px 20px;
+    cursor: pointer;
+    text-align: center;
+    font-size: 1.2em;
+    transition: background-color 0.2s ease;
+}
+
+#addStudentButton:hover {
+    background-color: #27ae60; /* Darker Green */
+}
+
+#menuButton {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background-color: var(--accent-primary);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    z-index: 101;
+}
+
+#menuButton:hover {
+    background-color: #d35400; /* Darker Orange */
+}
+
+#content {
+    background-color: var(--bg-secondary);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    text-align: left;
+    width: 80%;
+    max-width: 800px;
+}
+
+/* Style the scrollbar */
+#content::-webkit-scrollbar {
+    width: 8px;
+}
+
+#content::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+    border-radius: 4px;
+}
+
+#content::-webkit-scrollbar-thumb {
+    background: var(--accent-primary);
+    border-radius: 4px;
+}
+
+#content::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+body.sidebar-visible #sidebar {
+    left: 0;
+}
+
+#content {
+    margin-left: 0;
+}
+
+body.sidebar-visible #content {
+    margin-left: 0;
+}
+
+.data-item {
+    margin-bottom: 8px;
+    padding: 12px;
+    border-bottom: 1px solid var(--border-light);
+    text-align: left;
+    transition: background-color 0.3s ease;
+}
+
+.data-item:hover {
+    background-color: var(--highlight-bg);
+}
+
+.data-item:last-child {
+    border-bottom: none;
+}
+
+.data-item strong {
+    color: var(--accent-primary);
+}
+
+.profile-image {
+    max-width: 120px;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}

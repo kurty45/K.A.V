@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Details</title>
+    <!-- Assuming ste.css is in the same directory -->
+    <link rel="stylesheet" href="ste.css"> 
+    
+</head>
+<body>
+
+    <button id="menuButton" onclick="toggleSidebar()">&#9776; Menu</button>
+
+    <div id="sidebar">
+        <h2>Registered Names</h2>
+        <ul id="nameList">
+        </ul>
+        <button id="addStudentButton" onclick="goToRegistration()">+ Add Student</button>
+    </div>
+
+    <div id="content">
+        <h2>Registration Details</h2>
+        <div id="displayArea">
+            <!-- Details will be displayed here -->
+        </div>
+    </div>
+
+    <script>
+        let registrations = JSON.parse(localStorage.getItem('registrations')) || [];
+        let lastDisplayedIndex = -1;
+
+        function displayRegistrationDetails(index) {
+            if (index >= 0 && index < registrations.length) {
+                const reg = registrations[index];
+                let displayHTML = '';
+                // Ensure all fields are correctly referenced from the 'reg' object
+                let fullName = `${reg.lastName}, ${reg.firstName} ${reg.middleName || ''}`;
+
+                if (reg.image) {
+                    displayHTML += `<div class="data-item"><img src="${reg.image}" alt="Uploaded Image" class="profile-image"></div>`;
+                } else {
+                    displayHTML += `<div class="data-item">No image available</div>`;
+                }
+
+                displayHTML += `<div class="data-item"><strong>Full Name:</strong> ${fullName}</div>`;
+                // Correctly reference reg.student
+                displayHTML += `<div class="data-item"><strong>Student No.:</strong> ${reg.student}</div>`; 
+                
+                // Handle cases where address might be incomplete
+                const addressParts = [reg.barangay, reg.city, reg.provinceText || reg.provinceSelect].filter(Boolean);
+                let fullAddress = addressParts.join(', ');
+                if (reg.zipCode) {
+                    fullAddress += ` ${reg.zipCode}`;
+                }
+                displayHTML += `<div class="data-item"><strong>Address:</strong> ${fullAddress || 'N/A'}</div>`;
+                
+                displayHTML += `<div class="data-item"><strong>Email:</strong> ${reg.email || 'N/A'}</div>`;
+                displayHTML += `<div class="data-item"><strong>Mobile:</strong> ${reg.mobile || 'N/A'}</div>`;
+                displayHTML += `<div class="data-item"><strong>Education:</strong> ${reg.education || 'N/A'} - ${reg.major || 'N/A'}</div>`;
+                displayHTML += `<div class="data-item"><strong>Additional Info:</strong> ${reg.additionalInfo || 'N/A'}</div>`;
+
+                document.getElementById('displayArea').innerHTML = displayHTML;
+
+                // Update active class for selected list item
+                const nameListItems = document.querySelectorAll('#nameList li');
+                nameListItems.forEach(item => item.classList.remove('active'));
+                if (nameListItems[index]) {
+                    nameListItems[index].classList.add('active');
+                }
+
+                lastDisplayedIndex = index;
+
+                closeSidebar(); // Close sidebar after displaying details
+            }
+        }
+
+        function closeSidebar() {
+            document.body.classList.remove('sidebar-visible');
+        }
+
+        function populateNameList() {
+            const nameList = document.getElementById('nameList');
+            nameList.innerHTML = ''; // Clear previous list
+
+            if (registrations.length === 0) {
+                nameList.innerHTML = '<li>No registered students.</li>';
+                return;
+            }
+
+            registrations.forEach((reg, index) => {
+                let fullName = `${reg.lastName}, ${reg.firstName}`;
+                const listItem = document.createElement('li');
+                listItem.innerHTML = `
+                    <span>${fullName} (${reg.student})</span>
+                    <button class="deleteButton" onclick="event.stopPropagation(); deleteStudent(${index});">Delete</button>
+                `;
+                listItem.addEventListener('click', (event) => {
+                    // Only trigger display if not clicking the delete button
+                    if (!event.target.classList.contains('deleteButton')) {
+                        displayRegistrationDetails(index);
+                    }
+                });
+                nameList.appendChild(listItem);
+            });
+        }
+
+        function deleteStudent(index) {
+            if (confirm("Are you sure you want to delete this student's registration?")) {
+                registrations.splice(index, 1);
+                localStorage.setItem('registrations', JSON.stringify(registrations));
+                populateNameList(); // Refresh the list
+
+                // After deletion, display the last remaining student or clear display
+                if (registrations.length > 0) {
+                    // If the deleted item was the last one, display the new last item
+                    // Otherwise, try to display the item at the same index, or the last one
+                    const newIndex = Math.min(index, registrations.length - 1);
+                    displayRegistrationDetails(newIndex);
+                } else {
+                    document.getElementById('displayArea').innerHTML = '<h3>No registered students yet.</h3>';
+                    lastDisplayedIndex = -1;
+                }
+            }
+        }
+
+        function toggleSidebar() {
+            document.body.classList.toggle('sidebar-visible');
+        }
+
+        function goToRegistration() {
+            // Assuming your registration form is named 7.html
+            window.location.href = '7.html'; 
+        }
+
+        function displayLastRegistered() {
+            if (registrations.length > 0) {
+                const lastIndex = registrations.length - 1;
+                displayRegistrationDetails(lastIndex);
+            } else {
+                document.getElementById('displayArea').innerHTML = '<h3>No registered students yet.</h3>';
+            }
+        }
+
+        // Initialize on page load
+        document.addEventListener("DOMContentLoaded", function() {
+            registrations = JSON.parse(localStorage.getItem('registrations')) || [];
+            populateNameList();
+            displayLastRegistered(); // Display the last registered student upon loading
+        });
+    </script>
+
+</body>
+</html>
